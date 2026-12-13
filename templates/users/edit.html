@@ -1,14 +1,10 @@
-{% extends "base.html" %}
+{{ define "title" }}Edit Users{{ end }}
 
-{% block title %}
-Edit Users
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <br>
-<form action="{{ url_for('edit_user', user_id=users[0]) }}" method="POST">
-    <h4>Username : {{ users[1] }} </h4>
-    <h4>User Type : {{ users[2] }}</h4>
+<form action="/user/edit/{{ .Data.ID }}" method="POST">
+    <h4>Username : {{ .Data.Username }} </h4>
+    <h4>User Type : {{ .Data.Type }}</h4>
 
     <div class="row-mb-3">
         <label for="pwnow" class="col-2 col-form-label">Current Password</label>
@@ -33,7 +29,7 @@ Edit Users
 
                 if(Value != Value.toUpperCase()) document.getElementById("lw").style.color = "green";
                 else document.getElementById("lw").style.color = "red";
-                
+
                 if(/\d/.test(Value)) document.getElementById("nm").style.color = "green";
                 else document.getElementById("nm").style.color = "red";
 
@@ -59,12 +55,12 @@ Edit Users
 </form>
 <br>
 
-{% for message in get_flashed_messages() %}
-<h2 style="color: red;">{{ message }}</h2>
+{{ range .Flashes }}
+<h2 style="color: red;">{{ . }}</h2>
 <br>
-{% endfor %}
+{{ end }}
 
 <div>
-    <a href="{{ url_for('user_manage') }}">Back to Account</a>
+    <a href="/user">Back to Account</a>
 </div>
-{% endblock %}
+{{ end }}

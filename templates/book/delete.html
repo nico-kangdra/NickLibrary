@@ -1,13 +1,10 @@
-{% extends "base.html" %}
+{{ define "title" }}Delete book{{ end }}
 
-{% block title %}
-Delete book
-{% endblock %}
-
-{% block content %}
-<form action="/book/delete/{{ book[0] }}" method="POST">
+{{ define "content" }}
+{{ if .Data }}
+<form action="/book/delete/{{ .Data.ID }}" method="POST">
     <div class="row mt-3 mb-3">
-        <h4>Delete "{{ book[1] }}" ?</h4>
+        <h4>Delete "{{ .Data.Name }}" ?</h4>
     </div>
     <div class="row">
         <div class="offset-2 col-6">
@@ -15,8 +12,11 @@ Delete book
         </div>
     </div>
 </form>
+{{ else }}
+<h3>Invalid book</h3>
+{{ end }}
 <br>
 <div>
-    <a href="{{ url_for('list_books') }}">Back to Books</a>
+    <a href="/books">Back to Books</a>
 </div>
-{% endblock %}
+{{ end }}

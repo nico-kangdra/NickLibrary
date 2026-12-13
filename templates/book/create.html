@@ -1,11 +1,7 @@
-{% extends "base.html" %}
+{{ define "title" }}Add Book{{ end }}
 
-{% block title %}
-Add Book
-{% endblock %}
-
-{% block content %}
-<form method="POST" enctype = "multipart/form-data">
+{{ define "content" }}
+<form method="POST" enctype="multipart/form-data">
     <div class="row mt-3 mb-3">
         <label for="name" class="col-2 col-form-label">Name</label>
         <div class="col-6">
@@ -18,23 +14,23 @@ Add Book
             <div class="input-group">
                 <select class="custom-select" name="category_id" id="category_id" required>
                     <option disabled selected>Select Categories</option>
-                    {% for id, name in categories %}
-                    <option value="{{ id }}">{{ name }}</option>
-                    {% endfor %}
+                    {{ range .Data.Categories }}
+                    <option value="{{ .ID }}">{{ .Name }}</option>
+                    {{ end }}
                 </select>
             </div>
         </div>
     </div>
 
     <div class="row mt-3 mb-3">
-        <label for="description" class="col-2 col-form-label">Description</label>
+        <label for="body" class="col-2 col-form-label">Description</label>
         <div class="col-6">
             <textarea rows="8" cols="100" name="body" id="body"></textarea>
         </div>
     </div>
 
     <div class="row mt-3 mb-3">
-        <label for="description" class="col-2 col-form-label">File (PDF)</label>
+        <label for="file" class="col-2 col-form-label">File (PDF)</label>
         <div class="col-6">
             <input type="file" accept="application/pdf" id="file" name="file" class="form-control">
         </div>
@@ -48,6 +44,6 @@ Add Book
 </form>
 
 <div>
-    <a href="{{ url_for('list_books') }}">Back to Books</a>
+    <a href="/books">Back to Books</a>
 </div>
-{% endblock %}
+{{ end }}

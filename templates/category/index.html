@@ -1,17 +1,13 @@
-{% extends "base.html" %}
+{{ define "title" }}Genre{{ end }}
 
-{% block title %}
-Genre
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <div class="container mt-5">
     <div class="row mt-3">
-        {% if not categories %}
+        {{ if not .Data }}
         <p>
             <h2>No Genre</h2>
         </p>
-        {% else %}
+        {{ else }}
         <h3>
             List of Genre
         </h3>
@@ -21,29 +17,30 @@ Genre
                     <td>Genre Name</td>
                     <td>Action</td>
                 </tr>
-                {% for id, name in categories %}
+                {{ $sess := .Session }}
+                {{ range .Data }}
                 <tr>
-                    <td>&bull;&nbsp; {{ name }}</td>
+                    <td>&bull;&nbsp; {{ .Name }}</td>
                     <td>
-                        <a class="btn btn-primary" href="{{ url_for('view_category', category_id=id) }}">All Books</a>
-                    {% if session and session.get('type') == 'admin' %}
-                        <a class="btn btn-warning" href="{{ url_for('edit_category', category_id=id) }}">Edit</a>
-                        <a class="btn btn-danger" href="{{ url_for('delete_category', category_id=id) }}">Delete</a>
-                    {% endif %}
+                        <a class="btn btn-primary" href="/category/view/{{ .ID }}">All Books</a>
+                    {{ if and $sess (eq $sess.Type "admin") }}
+                        <a class="btn btn-warning" href="/category/edit/{{ .ID }}">Edit</a>
+                        <a class="btn btn-danger" href="/category/delete/{{ .ID }}">Delete</a>
+                    {{ end }}
                     </td>
                 </tr>
-                {% endfor %}
+                {{ end }}
             </thead>
         </table>
-        {% endif %}
+        {{ end }}
     </div>
 
-    {% if session and session.get('type') == 'admin' %}
+    {{ if and .Session (eq .Session.Type "admin") }}
     <div class="row mt-4">
         <div class="col-3">
-            <a href="{{ url_for('create_category') }}" class="btn btn-success">Add Genre</a>
+            <a href="/category/create" class="btn btn-success">Add Genre</a>
         </div>
     </div>
-    {% endif %}
+    {{ end }}
 </div>
-{% endblock %}
+{{ end }}

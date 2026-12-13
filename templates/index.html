@@ -1,11 +1,6 @@
-{% extends "base.html" %}
+{{ define "title" }}Home{{ end }}
 
-{% block title %}
-Home
-{% endblock %}
-
-{% block content %}
-
+{{ define "content" }}
 <div style="text-align: center;">
 <br>
 <div class="container pt-2">
@@ -15,24 +10,24 @@ Home
     </form>
     <br>
     <h5 style="text-align: left; margin-left: 10%;">
-        {% if res and session and session.get('username') %}
-            {% for name, id, lower in res %}
+        {{ if and .Data .Session .Session.Username }}
+            {{ range .Data }}
             <li>
-                <a href="/book/view/{{id}}">{{name}}</a>
+                <a href="/book/view/{{ .ID }}">{{ .Name }}</a>
             </li>
-            {% endfor %}
-        {% elif res %}
+            {{ end }}
+        {{ else if .Data }}
             <a href="/login">Login to View</a>
-        {% endif %}
+        {{ end }}
     </h5>
 </div>
 <div class="container mt-5">
     <div class="row mt-3">
-        <h2 style="font-weight: bold;" >Welcome to Nick's Library</h2>
+        <h2 style="font-weight: bold;">Welcome to Nick's Library</h2>
     </div>
 </div>
 <div class="container mt-3">
-    <h4>Rules & Regulation : </h4>
+    <h4>Rules &amp; Regulation : </h4>
     <p>
         1. Login to view books <br>
         2. Share must include the source <br>
@@ -42,14 +37,14 @@ Home
 </div>
 <div style="font-weight: bold;">
     <br>
-    {% if session and session.get('username') %}
-    <p>Hi {{session['name']}}, Welcome to Library</p>
-    <a class="btn btn-danger" onclick="confirms()" >Log Out</a>
-    {% else %}
-    Get Started :<br><br> 
+    {{ if and .Session .Session.Username }}
+    <p>Hi {{ .Session.Name }}, Welcome to Library</p>
+    <a class="btn btn-danger" onclick="confirms()">Log Out</a>
+    {{ else }}
+    Get Started :<br><br>
     <a class="btn btn-success" href="/login">Login</a>
-    <a class="btn btn-success" href="{{ url_for('registerpage') }}">Register</a>
-    {% endif %}
+    <a class="btn btn-success" href="/register">Register</a>
+    {{ end }}
 </div>
 </div>
-{% endblock %}
+{{ end }}

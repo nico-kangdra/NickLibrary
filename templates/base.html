@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{{ block "title" . }}{{ end }}</title>
     <script>
         function confirms(){
             var txt = "LOGOUT !!!\nAre you sure?";
-            if(confirm(txt) == true) location.href="{{ url_for('logout') }}";
+            if(confirm(txt) == true) location.href="/logout";
         }
     </script>
 </head>
 <body style="background-color: lightgray;">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <a class="navbar-brand text-warning" style="font-weight: bold;" href="{{ url_for('index') }}">&nbsp; Nick's Library</a>
+        <a class="navbar-brand text-warning" style="font-weight: bold;" href="/">&nbsp; Nick's Library</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -21,41 +21,39 @@
         <div class="collapse navbar-collapse d-flex justify-content-end">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                    <a href="/" class="nav-link">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url_for('list_categories') }}" class="nav-link">Genre</a>
+                    <a href="/categories" class="nav-link">Genre</a>
                 </li>
                 <li>
-                    <a href="{{ url_for('list_books') }}" class="nav-link">Books</a>
+                    <a href="/books" class="nav-link">Books</a>
                 </li>
-                {% if session and session.get('username') %}
+                {{ if and .Session .Session.Username }}
                 <li>
-                    <a href="{{ url_for('user_manage') }}" class="nav-link">Account</a>
+                    <a href="/user" class="nav-link">Account</a>
                 </li>
-                {% endif %}
-              </ul>
+                {{ end }}
+            </ul>
         </div>
         <div class="collapse navbar-collapse d-flex justify-content-end">
             <ul class="navbar-nav">
             <li class="align-self-center justify-content-end">
-                {% if session and session.get('username') %}
+                {{ if and .Session .Session.Username }}
                 <span class="text-white-50">
-                    Hello, {{ session['name'] }}&nbsp
+                    Hello, {{ .Session.Name }}&nbsp;
                 </span>
                 <a class="btn btn-danger" onclick="confirms()">Log Out</a>
-                {% else %}
-                <a class="btn btn-success" href="{{ url_for('login') }}">Log In</a>
-                {% endif %}
+                {{ else }}
+                <a class="btn btn-success" href="/login">Log In</a>
+                {{ end }}
             </li>
             </ul>
         </div>
     </nav>
     <section class="content">
         <div class="container">
-
-            {% block content %}
-            {% endblock %}
+            {{ block "content" . }}{{ end }}
         </div>
     </section>
 </body>

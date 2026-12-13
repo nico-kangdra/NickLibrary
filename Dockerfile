@@ -1,13 +1,23 @@
-FROM python:3.10
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 
-COPY . /app
+COPY go.mod go.sum ./
+RUN go mod download
 
-RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o /nicklibrary .
 
-RUN mkdir -p files
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates
+
+WORKDIR /app
+
+COPY --from=builder /nicklibrary /app/nicklibrary
+COPY templates /app/templates
+COPY init.sql /app/init.sql
 
 EXPOSE 3000
 
-CMD ["python3", "app.py"]
+CMD ["/app/nicklibrary"]

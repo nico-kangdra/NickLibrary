@@ -1,35 +1,28 @@
-{% extends "base.html" %}
+{{ define "title" }}{{ if .Data }}{{ .Data.Name }}{{ else }}Nick's Library{{ end }}{{ end }}
 
-{% block title %}
-{% if book %}
-{{ book[1] }}
-{% else %}
-Flask App
-{% endif %}
-
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <br>
 <div class="row">
-    {% if book %}
-    <h2>{{ book[1] }}</h2>
+    {{ if .Data }}
+    <h2>{{ .Data.Name }}</h2>
     <p>
-        {{ book[3] }}
+        {{ .Data.Description }}
     </p>
+    {{ if .Data.File }}
     <div>
-    <a class="btn btn-primary" href="{{ url_for('view_book_detail', book_id=book[0]) }}" target="_blank">
+    <a class="btn btn-primary" href="/book/view/detail/{{ .Data.ID }}" target="_blank">
         View Book
     </a>
     </div>
-    {% else %}
+    {{ end }}
+    {{ else }}
     <h3>
         Invalid book
     </h3>
-    {% endif %}
+    {{ end }}
 </div>
 <br>
 <div>
-    <a href="{{ url_for('list_books') }}">Back to Books</a>
+    <a href="/books">Back to Books</a>
 </div>
-{% endblock %}
+{{ end }}
