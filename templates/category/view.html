@@ -1,48 +1,39 @@
-{% extends "base.html" %}
+{{ define "title" }}{{ if .Data.CategoryName }}{{ .Data.CategoryName }}{{ else }}Nick's Library{{ end }}{{ end }}
 
-{% block title %}
-{% if category %}
-{{ category[1] }}
-{% else %}
-Flask App
-{% endif %}
-
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <br>
 <div class="row">
-    {% if category %}
-    <h2>List Book of {{ category[0][3] }}</h2>
+    {{ if .Data.Books }}
+    <h2>List Book of {{ .Data.CategoryName }}</h2>
     <table class="table table-sm table-borderless">
         <thead>
             <tr>
                 <td><br>Book Name</td>
                 <td>Action</td>
             </tr>
-            {% for id, name, CTid, CTname in category %}
+            {{ $sess := .Session }}
+            {{ range .Data.Books }}
             <tr>
-                <td>&bull;&nbsp; {{ name }}</td>
+                <td>&bull;&nbsp; {{ .Name }}</td>
                 <td>
-                    <a class="btn btn-primary" href="{{ url_for('view_book', book_id=id) }}">View</a>
-                {% if session and session.get('type') == 'admin' %}
-                <a class="btn btn-warning" href="{{ url_for('edit_book', book_id=id) }}">Edit</a>
-                <a class="btn btn-danger" href="{{ url_for('delete_book', book_id=id) }}">Delete</a>
-                {% endif %}
+                    <a class="btn btn-primary" href="/book/view/{{ .ID }}">View</a>
+                {{ if and $sess (eq $sess.Type "admin") }}
+                <a class="btn btn-warning" href="/book/edit/{{ .ID }}">Edit</a>
+                <a class="btn btn-danger" href="/book/delete/{{ .ID }}">Delete</a>
+                {{ end }}
                 </td>
             </tr>
-            {% endfor %}
+            {{ end }}
         </thead>
     </table>
-   
-    {% else %}
+    {{ else }}
     <h3>
         No Books Found
     </h3>
-    {% endif %}
+    {{ end }}
 </div>
 <br>
 <div>
-    <a href="{{ url_for('list_categories') }}">Back to Genre</a>
+    <a href="/categories">Back to Genre</a>
 </div>
-{% endblock %}
+{{ end }}

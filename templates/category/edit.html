@@ -1,16 +1,13 @@
-{% extends "base.html" %}
+{{ define "title" }}Edit Category{{ end }}
 
-{% block title %}
-Edit Category
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <br>
-<form action="/category/edit/{{ category[0] }}" method="POST">
+{{ if .Data }}
+<form action="/category/edit/{{ .Data.ID }}" method="POST">
     <div class="row mt-3 mb-3">
         <label for="name" class="col-2 col-form-label">Name</label>
         <div class="col-6">
-            <input type="text" name="name" id="name" class="form-control" placeholder="Category Name" value={{ category[1] }} required/>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Category Name" value="{{ .Data.Name }}" required/>
         </div>
     </div>
     <div class="row">
@@ -19,8 +16,11 @@ Edit Category
         </div>
     </div>
 </form>
+{{ else }}
+<h3>Invalid Category</h3>
+{{ end }}
 <br>
 <div>
-    <a href="{{ url_for('list_categories') }}">Back to Genre</a>
+    <a href="/categories">Back to Genre</a>
 </div>
-{% endblock %}
+{{ end }}

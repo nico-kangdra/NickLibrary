@@ -1,17 +1,13 @@
-{% extends "base.html" %}
+{{ define "title" }}Books{{ end }}
 
-{% block title %}
-Books
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <div class="container mt-5">
     <div class="row mt-3">
-        {% if not books %}
+        {{ if not .Data }}
         <p>
             <h2>No Books</h2>
         </p>
-        {% else %}
+        {{ else }}
         <h3>
             List of Books
         </h3>
@@ -22,31 +18,31 @@ Books
                     <td>Genre</td>
                     <td>Action</td>
                 </tr>
-                {% for book_id, book_name, category_name in books %}
+                {{ $sess := .Session }}
+                {{ range .Data }}
                 <tr>
-                    <td>&bull;&nbsp; {{ book_name }}</td>
-                    <td>{{ category_name }}</td>
+                    <td>&bull;&nbsp; {{ .Name }}</td>
+                    <td>{{ .CategoryName }}</td>
                     <td>
-                        <a class="btn btn-primary" href="{{ url_for('view_book', book_id=book_id) }}">View</a>
-                        {% if session and session.get('type') == 'admin' %}
-                        <a class="btn btn-warning" href="{{ url_for('edit_book', book_id=book_id) }}">Edit</a>
-                        <a class="btn btn-danger" href="{{ url_for('delete_book', book_id=book_id) }}">Delete</a>
-                        {% endif %}
+                        <a class="btn btn-primary" href="/book/view/{{ .ID }}">View</a>
+                        {{ if and $sess (eq $sess.Type "admin") }}
+                        <a class="btn btn-warning" href="/book/edit/{{ .ID }}">Edit</a>
+                        <a class="btn btn-danger" href="/book/delete/{{ .ID }}">Delete</a>
+                        {{ end }}
                     </td>
                 </tr>
-                {% endfor %}
+                {{ end }}
             </thead>
         </table>
-        {% endif %}
+        {{ end }}
     </div>
 
-    {% if session and session.get('type') == 'admin' %}
+    {{ if and .Session (eq .Session.Type "admin") }}
     <div class="row mt-4">
         <div class="col-3">
-            <a href="{{ url_for('create_book') }}" class="btn btn-success">Add Book</a>
+            <a href="/book/create" class="btn btn-success">Add Book</a>
         </div>
     </div>
-    {% endif %}
+    {{ end }}
 </div>
-
-{% endblock %}
+{{ end }}

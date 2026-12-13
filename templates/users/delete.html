@@ -1,17 +1,13 @@
-{% extends "base.html" %}
+{{ define "title" }}Delete user{{ end }}
 
-{% block title %}
-Delete user
-{% endblock %}
-
-{% block content %}
-<form action="/user/delete/{{ users[0] }}" method="POST">
+{{ define "content" }}
+<form action="/user/delete/{{ .Data.ID }}" method="POST">
     <div class="row mt-3 mb-3">
-        <h3 id="apaa" style="color: red;">Type "{{users[1]}}" to Delete Account !!</h3>
+        <h3 id="apaa" style="color: red;">Type "{{ .Data.Username }}" to Delete Account !!</h3>
     </div>
     <div class="row">
         <div class="col-6">
-            <input type="text" name="capps" id="capps" placeholder="{{users[1]}}"><br><br>
+            <input type="text" name="capps" id="capps" placeholder="{{ .Data.Username }}"><br><br>
             <button class="btn btn-danger" id="delete" type="submit">Delete</button>
         </div>
     </div>
@@ -20,12 +16,12 @@ Delete user
     document.getElementById("delete").disabled=true;
     document.getElementById("capps").addEventListener("keyup",function(){
         var a = document.getElementById("capps").value;
-        if(a == "{{users[1]}}") document.getElementById("delete").disabled=false;
+        if(a == "{{ .Data.Username }}") document.getElementById("delete").disabled=false;
         else document.getElementById("delete").disabled=true;
     })
 </script>
 <br>
 <div>
-    <a href="{{ url_for('user_manage') }}">Back to Account</a>
+    <a href="/user">Back to Account</a>
 </div>
-{% endblock %}
+{{ end }}

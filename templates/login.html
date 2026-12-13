@@ -1,11 +1,6 @@
-{% extends "base.html" %}
+{{ define "title" }}Log In{{ end }}
 
-{% block title %}
-Log In
-{% endblock %}
-
-{% block content %}
-
+{{ define "content" }}
 <form method="POST">
     <br>
     <h2>Login</h2>
@@ -29,10 +24,9 @@ Log In
     </div>
 </form>
 
-<p>Don't have an account? <a href="register">click here</a></p>
+<p>Don't have an account? <a href="/register">click here</a></p>
 
-{% for message in get_flashed_messages() %}
-<div class="text-danger">{{ message }}</div>
-{% endfor %}
-
-{% endblock %}
+{{ range .Flashes }}
+<div class="text-danger">{{ . }}</div>
+{{ end }}
+{{ end }}

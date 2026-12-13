@@ -1,13 +1,10 @@
-{% extends "base.html" %}
+{{ define "title" }}Delete Category{{ end }}
 
-{% block title %}
-Delete Category
-{% endblock %}
-
-{% block content %}
-<form action="/category/delete/{{ category[0] }}" method="POST">
+{{ define "content" }}
+{{ if .Data }}
+<form action="/category/delete/{{ .Data.ID }}" method="POST">
     <div class="row mt-3 mb-3">
-        <h3>Delete "{{ category[1] }}" ?</h3>
+        <h3>Delete "{{ .Data.Name }}" ?</h3>
         <p>All entire Books on this Genre will be deleted</p>
     </div>
     <div class="row">
@@ -16,8 +13,11 @@ Delete Category
         </div>
     </div>
 </form>
+{{ else }}
+<h3>Invalid Category</h3>
+{{ end }}
 <br>
 <div>
-    <a href="{{ url_for('list_categories') }}">Back to Genre</a>
+    <a href="/categories">Back to Genre</a>
 </div>
-{% endblock %}
+{{ end }}

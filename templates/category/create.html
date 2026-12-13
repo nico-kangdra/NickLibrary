@@ -1,10 +1,6 @@
-{% extends "base.html" %}
+{{ define "title" }}Add Category{{ end }}
 
-{% block title %}
-Add Category
-{% endblock %}
-
-{% block content %}
+{{ define "content" }}
 <form method="POST">
     <div class="row mt-3 mb-3">
         <label for="name" class="col-2 col-form-label">Name</label>
@@ -20,6 +16,6 @@ Add Category
 </form>
 
 <div>
-    <a href="{{ url_for('list_categories') }}">Back to Genre</a>
+    <a href="/categories">Back to Genre</a>
 </div>
-{% endblock %}
+{{ end }}
