@@ -1,66 +1,62 @@
-{{ define "title" }}Edit Users{{ end }}
+{{ define "title" }}Change Password{{ end }}
 
 {{ define "content" }}
-<br>
-<form action="/user/edit/{{ .Data.ID }}" method="POST">
-    <h4>Username : {{ .Data.Username }} </h4>
-    <h4>User Type : {{ .Data.Type }}</h4>
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="modern-card p-4 p-md-5 animate-in">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1"><i class="bi bi-key text-primary me-2"></i>Change Password</h3>
+                    <p class="text-muted small mb-0">@{{ .Data.Username }} &middot; {{ .Data.Type }}</p>
+                </div>
+                <a href="/user" class="btn btn-sm btn-outline-secondary">Back</a>
+            </div>
 
-    <div class="row-mb-3">
-        <label for="pwnow" class="col-2 col-form-label">Current Password</label>
-        <div class="col-6">
-            <input type="password" name="pwnow" class="form-control" required/>
+            {{ range .Flashes }}
+            <div class="alert alert-danger d-flex align-items-center py-2 rounded-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <div>{{ . }}</div>
+            </div>
+            {{ end }}
+
+            <form action="/user/edit/{{ .Data.ID }}" method="POST">
+                <div class="mb-3">
+                    <label for="pwnow" class="form-label fw-semibold small">Current Password</label>
+                    <input type="password" id="pwnow" name="pwnow" class="form-control" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold small">New Password</label>
+                    <input type="password" name="Rpassword" id="password" class="form-control" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}"/>
+                    <div class="row g-1 mt-2 small">
+                        <div class="col-6"><span style="color: red;" id="chr">&bull; At least 5 characters</span></div>
+                        <div class="col-6"><span style="color: red;" id="up">&bull; 1 Uppercase</span></div>
+                        <div class="col-6"><span style="color: red;" id="lw">&bull; 1 lowercase</span></div>
+                        <div class="col-6"><span style="color: red;" id="nm">&bull; 1 number</span></div>
+                    </div>
+                    <script>
+                        document.getElementById("password").addEventListener("keyup", function() {
+                            var Value = document.getElementById("password").value;
+                            document.getElementById("up").style.color = (Value != Value.toLowerCase()) ? "green" : "red";
+                            document.getElementById("lw").style.color = (Value != Value.toUpperCase()) ? "green" : "red";
+                            document.getElementById("nm").style.color = (/\d/.test(Value)) ? "green" : "red";
+                            document.getElementById("chr").style.color = (Value.length >= 5) ? "green" : "red";
+                        });
+                    </script>
+                </div>
+
+                <div class="mb-4">
+                    <label for="passwordcon" class="form-label fw-semibold small">Confirm Password</label>
+                    <input type="password" id="passwordcon" name="passwordcon" class="form-control" required/>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success py-2">
+                        <i class="bi bi-check2-circle me-1"></i>Update Password
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
-
-    <div class="row-mb-3">
-        <label for="password" class="col-2 col-form-label">Change Password</label>
-        <div class="col-6">
-            <input type="password" name="Rpassword" id="password" class="form-control" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}"/>
-            <span style="color: red; font-size: 14px;" id="chr">Contain at least 5 character</span>
-            <span style="color: red; font-size: 14px; margin-left: 70px;" id="up">Contain 1 Uppercase</span><br>
-            <span style="color: red; font-size: 14px;" id="lw">Contain 1 lowercase</span>
-            <span style="color: red; font-size: 14px; margin-left: 114px;" id="nm">Contain 1 number</span>
-            <script>
-                document.getElementById("password").addEventListener("keyup", function() {
-                var Value = document.getElementById("password").value;
-                if(Value != Value.toLowerCase()) document.getElementById("up").style.color = "green";
-                else document.getElementById("up").style.color = "red";
-
-                if(Value != Value.toUpperCase()) document.getElementById("lw").style.color = "green";
-                else document.getElementById("lw").style.color = "red";
-
-                if(/\d/.test(Value)) document.getElementById("nm").style.color = "green";
-                else document.getElementById("nm").style.color = "red";
-
-                if(Value.length >= 5) document.getElementById("chr").style.color = "green";
-                else document.getElementById("chr").style.color = "red";
-                });
-            </script>
-        </div>
-    </div>
-
-    <div class="row-mb-3">
-        <label for="passwordcon" class="col-2 col-form-label">Confirm Password</label>
-        <div class="col-6">
-            <input type="password" name="passwordcon" class="form-control" required/>
-        </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-6">
-            <input type="submit" value="Change Password" class="btn btn-success" />
-        </div>
-    </div>
-</form>
-<br>
-
-{{ range .Flashes }}
-<h2 style="color: red;">{{ . }}</h2>
-<br>
-{{ end }}
-
-<div>
-    <a href="/user">Back to Account</a>
 </div>
 {{ end }}

@@ -1,45 +1,59 @@
 {{ define "title" }}Genre{{ end }}
 
 {{ define "content" }}
-<div class="container mt-5">
-    <div class="row mt-3">
-        {{ if not .Data }}
-        <p>
-            <h2>No Genre</h2>
-        </p>
-        {{ else }}
-        <h3>
-            List of Genre
-        </h3>
-        <table class="table table-sm table-borderless">
-            <thead>
-                <tr>
-                    <td>Genre Name</td>
-                    <td>Action</td>
-                </tr>
-                {{ $sess := .Session }}
-                {{ range .Data }}
-                <tr>
-                    <td>&bull;&nbsp; {{ .Name }}</td>
-                    <td>
-                        <a class="btn btn-primary" href="/category/view/{{ .ID }}">All Books</a>
-                    {{ if and $sess (eq $sess.Type "admin") }}
-                        <a class="btn btn-warning" href="/category/edit/{{ .ID }}">Edit</a>
-                        <a class="btn btn-danger" href="/category/delete/{{ .ID }}">Delete</a>
-                    {{ end }}
-                    </td>
-                </tr>
-                {{ end }}
-            </thead>
-        </table>
+<div class="modern-card p-4 p-md-5 animate-in">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-tags text-primary me-2"></i>List of Genre</h2>
+            <p class="text-muted small mb-0">Browse books organized by genre</p>
+        </div>
+        {{ if and .Session (eq .Session.Type "admin") }}
+        <a href="/category/create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Add Genre
+        </a>
         {{ end }}
     </div>
 
-    {{ if and .Session (eq .Session.Type "admin") }}
-    <div class="row mt-4">
-        <div class="col-3">
-            <a href="/category/create" class="btn btn-success">Add Genre</a>
-        </div>
+    {{ if not .Data }}
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-tags fs-1 d-block mb-2"></i>
+        <h5 class="fw-semibold">No Genre Found</h5>
+    </div>
+    {{ else }}
+    <div class="table-responsive">
+        <table class="table table-borderless table-modern align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Genre Name</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ $sess := .Session }}
+                {{ range .Data }}
+                <tr>
+                    <td class="fw-semibold">
+                        <i class="bi bi-bookmark-star text-primary me-2"></i>{{ .Name }}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <a class="btn btn-sm btn-primary" href="/category/view/{{ .ID }}">
+                                <i class="bi bi-collection me-1"></i>All Books
+                            </a>
+                            {{ if and $sess (eq $sess.Type "admin") }}
+                            <a class="btn btn-sm btn-warning" href="/category/edit/{{ .ID }}">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a class="btn btn-sm btn-danger" href="/category/delete/{{ .ID }}">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                            {{ end }}
+                        </div>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
     </div>
     {{ end }}
 </div>

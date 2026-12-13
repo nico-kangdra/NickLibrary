@@ -1,47 +1,64 @@
 {{ define "title" }}Books{{ end }}
 
 {{ define "content" }}
-<div class="container mt-5">
-    <div class="row mt-3">
-        {{ if not .Data }}
-        <p>
-            <h2>No Books</h2>
-        </p>
-        {{ else }}
-        <h3>
-            List of Books
-        </h3>
-        <table class="table table-sm table-borderless">
-            <thead>
-                <tr>
-                    <td>Book Name</td>
-                    <td>Genre</td>
-                    <td>Action</td>
-                </tr>
-                {{ $sess := .Session }}
-                {{ range .Data }}
-                <tr>
-                    <td>&bull;&nbsp; {{ .Name }}</td>
-                    <td>{{ .CategoryName }}</td>
-                    <td>
-                        <a class="btn btn-primary" href="/book/view/{{ .ID }}">View</a>
-                        {{ if and $sess (eq $sess.Type "admin") }}
-                        <a class="btn btn-warning" href="/book/edit/{{ .ID }}">Edit</a>
-                        <a class="btn btn-danger" href="/book/delete/{{ .ID }}">Delete</a>
-                        {{ end }}
-                    </td>
-                </tr>
-                {{ end }}
-            </thead>
-        </table>
+<div class="modern-card p-4 p-md-5 animate-in">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-journal-bookmark text-primary me-2"></i>List of Books</h2>
+            <p class="text-muted small mb-0">Explore available titles and read PDFs online</p>
+        </div>
+        {{ if and .Session (eq .Session.Type "admin") }}
+        <a href="/book/create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Add Book
+        </a>
         {{ end }}
     </div>
 
-    {{ if and .Session (eq .Session.Type "admin") }}
-    <div class="row mt-4">
-        <div class="col-3">
-            <a href="/book/create" class="btn btn-success">Add Book</a>
-        </div>
+    {{ if not .Data }}
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+        <h5 class="fw-semibold">No Books Found</h5>
+        <p class="small mb-0">Books added to the library will appear here.</p>
+    </div>
+    {{ else }}
+    <div class="table-responsive">
+        <table class="table table-borderless table-modern align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Book Name</th>
+                    <th>Genre</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ $sess := .Session }}
+                {{ range .Data }}
+                <tr>
+                    <td class="fw-semibold">
+                        <i class="bi bi-file-earmark-pdf text-danger me-2"></i>{{ .Name }}
+                    </td>
+                    <td>
+                        <span class="badge badge-soft">{{ .CategoryName }}</span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <a class="btn btn-sm btn-primary" href="/book/view/{{ .ID }}">
+                                <i class="bi bi-eye me-1"></i>View
+                            </a>
+                            {{ if and $sess (eq $sess.Type "admin") }}
+                            <a class="btn btn-sm btn-warning" href="/book/edit/{{ .ID }}">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a class="btn btn-sm btn-danger" href="/book/delete/{{ .ID }}">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                            {{ end }}
+                        </div>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
     </div>
     {{ end }}
 </div>

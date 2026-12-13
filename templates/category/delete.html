@@ -1,23 +1,24 @@
 {{ define "title" }}Delete Category{{ end }}
 
 {{ define "content" }}
-{{ if .Data }}
-<form action="/category/delete/{{ .Data.ID }}" method="POST">
-    <div class="row mt-3 mb-3">
-        <h3>Delete "{{ .Data.Name }}" ?</h3>
-        <p>All entire Books on this Genre will be deleted</p>
-    </div>
-    <div class="row">
-        <div class="offset-2 col-6">
-            <button class="btn btn-danger" type="submit">Delete</button>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="modern-card p-4 p-md-5 text-center animate-in">
+            {{ if .Data }}
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger mb-3" style="width: 60px; height: 60px;">
+                <i class="bi bi-exclamation-triangle fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Delete "{{ .Data.Name }}"?</h4>
+            <p class="text-muted small mb-4">All books under this genre and their PDF files will be deleted.</p>
+            <form action="/category/delete/{{ .Data.ID }}" method="POST" class="d-flex justify-content-center gap-2">
+                <a href="/categories" class="btn btn-outline-secondary px-4">Cancel</a>
+                <button class="btn btn-danger px-4" type="submit">Delete</button>
+            </form>
+            {{ else }}
+            <h4 class="fw-bold mb-3">Invalid Category</h4>
+            <a href="/categories" class="btn btn-outline-secondary">Back to Genre</a>
+            {{ end }}
         </div>
     </div>
-</form>
-{{ else }}
-<h3>Invalid Category</h3>
-{{ end }}
-<br>
-<div>
-    <a href="/categories">Back to Genre</a>
 </div>
 {{ end }}

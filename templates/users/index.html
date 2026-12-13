@@ -1,31 +1,34 @@
-{{ define "title" }}Users Management{{ end }}
+{{ define "title" }}Account{{ end }}
 
 {{ define "content" }}
-<div class="container mt-5">
-    <div class="row mt-3">
-        {{ if not .Data }}
-        <p>
-            <h2>No users</h2>
-        </p>
-        {{ else }}
-        <h3>Name : {{ .Data.Name }}</h3>
-        <h3>Username : {{ .Data.Username }}</h3>
-        <table class="table table-sm table-borderless">
-            <thead>
-                <tr>
-                    <td>
-                        <br>
-                        <a class="btn btn-primary" href="/user/edit/{{ .Data.ID }}">Change Password</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <a class="btn btn-danger" href="/user/delete/{{ .Data.ID }}">Delete Account</a>
-                    </td>
-                </tr>
-            </thead>
-        </table>
-        {{ end }}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="modern-card p-4 p-md-5 animate-in">
+            {{ if not .Data }}
+            <div class="text-center py-4 text-muted">
+                <i class="bi bi-person-x fs-1 d-block mb-2"></i>
+                <h5>No user found</h5>
+            </div>
+            {{ else }}
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-3" style="width: 68px; height: 68px;">
+                    <i class="bi bi-person-badge fs-2"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ .Data.Name }}</h3>
+                <p class="text-muted mb-2">@{{ .Data.Username }}</p>
+                <span class="badge badge-soft text-uppercase">{{ .Data.Type }}</span>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <a class="btn btn-primary py-2" href="/user/edit/{{ .Data.ID }}">
+                    <i class="bi bi-key me-1"></i>Change Password
+                </a>
+                <a class="btn btn-outline-danger py-2" href="/user/delete/{{ .Data.ID }}">
+                    <i class="bi bi-trash3 me-1"></i>Delete Account
+                </a>
+            </div>
+            {{ end }}
+        </div>
     </div>
 </div>
 {{ end }}

@@ -1,98 +1,79 @@
 {{ define "title" }}Register{{ end }}
 
 {{ define "content" }}
-<form method="POST">
-  <br />
-  <h2 style="text-align: center">Registration</h2>
-  <div class="row-mb-3">
-    <label for="name" class="col-2 col-form-label">Name</label>
-    <div class="col-6">
-      <input type="text" name="Rname" class="form-control" required />
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="modern-card p-4 p-md-5 animate-in">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success mb-3" style="width: 56px; height: 56px;">
+                    <i class="bi bi-person-plus fs-3"></i>
+                </div>
+                <h2 class="fw-bold mb-1">Create Account</h2>
+                <p class="text-muted small mb-0">Join Nick's Library in seconds</p>
+            </div>
+
+            {{ range .Flashes }}
+            <div class="alert alert-danger d-flex align-items-center py-2 rounded-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <div>{{ . }}</div>
+            </div>
+            {{ end }}
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="Rname" class="form-label fw-semibold small">Name</label>
+                    <input type="text" id="Rname" name="Rname" class="form-control" placeholder="Your full name" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Rusername" class="form-label fw-semibold small">Username</label>
+                    <input type="text" id="Rusername" name="Rusername" class="form-control" placeholder="Choose a username" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold small">Password</label>
+                    <input
+                        type="password"
+                        name="Rpassword"
+                        id="password"
+                        class="form-control"
+                        placeholder="Create a strong password"
+                        required
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}"
+                    />
+                    <div class="row g-1 mt-2 small">
+                        <div class="col-6"><span style="color: red;" id="chr">&bull; At least 5 characters</span></div>
+                        <div class="col-6"><span style="color: red;" id="up">&bull; 1 Uppercase</span></div>
+                        <div class="col-6"><span style="color: red;" id="lw">&bull; 1 lowercase</span></div>
+                        <div class="col-6"><span style="color: red;" id="nm">&bull; 1 number</span></div>
+                    </div>
+                    <script>
+                        document.getElementById("password").addEventListener("keyup", function () {
+                            var Value = document.getElementById("password").value;
+                            document.getElementById("up").style.color = (Value != Value.toLowerCase()) ? "green" : "red";
+                            document.getElementById("lw").style.color = (Value != Value.toUpperCase()) ? "green" : "red";
+                            document.getElementById("nm").style.color = (/\d/.test(Value)) ? "green" : "red";
+                            document.getElementById("chr").style.color = (Value.length >= 5) ? "green" : "red";
+                        });
+                    </script>
+                </div>
+
+                <div class="mb-4">
+                    <label for="pwcon" class="form-label fw-semibold small">Confirm Password</label>
+                    <input type="password" id="pwcon" name="passwordcon" class="form-control" placeholder="Repeat password" required />
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" id="sbsm" class="btn btn-success py-2">
+                        <i class="bi bi-check2-circle me-1"></i>Register
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-center text-muted small mt-4 mb-0">
+                Already have an account? <a href="/login" class="fw-semibold text-decoration-none">Log in</a>
+            </p>
+        </div>
     </div>
-  </div>
-
-  <div class="row-mb-3">
-    <label for="username" class="col-2 col-form-label">Username</label>
-    <div class="col-6">
-      <input type="text" name="Rusername" class="form-control" required />
-    </div>
-  </div>
-
-  <div class="row-mb-3">
-    <label for="password" class="col-2 col-form-label">Password</label>
-    <div class="col-6">
-      <input
-        type="password"
-        name="Rpassword"
-        id="password"
-        class="form-control"
-        required
-        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}"
-      />
-      <span style="color: red; font-size: 14px" id="chr"
-        >Contain at least 5 character</span
-      >
-      <span style="color: red; font-size: 14px; margin-left: 70px" id="up"
-        >Contain 1 Uppercase</span
-      ><br />
-      <span style="color: red; font-size: 14px" id="lw"
-        >Contain 1 lowercase</span
-      >
-      <span style="color: red; font-size: 14px; margin-left: 114px" id="nm"
-        >Contain 1 number</span
-      >
-      <script>
-        document
-          .getElementById("password")
-          .addEventListener("keyup", function () {
-            var Value = document.getElementById("password").value;
-            if (Value != Value.toLowerCase())
-              document.getElementById("up").style.color = "green";
-            else document.getElementById("up").style.color = "red";
-
-            if (Value != Value.toUpperCase())
-              document.getElementById("lw").style.color = "green";
-            else document.getElementById("lw").style.color = "red";
-
-            if (/\d/.test(Value))
-              document.getElementById("nm").style.color = "green";
-            else document.getElementById("nm").style.color = "red";
-
-            if (Value.length >= 5)
-              document.getElementById("chr").style.color = "green";
-            else document.getElementById("chr").style.color = "red";
-          });
-      </script>
-    </div>
-  </div>
-
-  <div class="row-mb-3">
-    <label for="passwordcon" class="col-2 col-form-label"
-      >Confirm Password</label
-    >
-    <div class="col-6">
-      <input
-        type="password"
-        id="pwcon"
-        name="passwordcon"
-        class="form-control"
-        required
-      />
-    </div>
-  </div>
-
-  <br />
-
-  <div class="row">
-    <div class="col-6">
-      <input type="submit" id="sbsm" value="Register" class="btn btn-success" />
-    </div>
-  </div>
-  <br />
-</form>
-
-{{ range .Flashes }}
-<h2 style="color: red">{{ . }}</h2>
-{{ end }}
-<br />
+</div>
 {{ end }}

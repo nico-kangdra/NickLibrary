@@ -1,21 +1,26 @@
 {{ define "title" }}Add Category{{ end }}
 
 {{ define "content" }}
-<form method="POST">
-    <div class="row mt-3 mb-3">
-        <label for="name" class="col-2 col-form-label">Name</label>
-        <div class="col-6">
-            <input type="text" name="name" id="name" class="form-control" placeholder="Genre Name" required/>
-        </div>
-    </div>
-    <div class="row">
-        <div class="offset-2 col-6">
-            <button class="btn btn-success" type="submit" name="btnCreate" id="btnCreate">Add</button>
-        </div>
-    </div>
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="modern-card p-4 p-md-5 animate-in">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold mb-0"><i class="bi bi-tag text-success me-2"></i>Add Genre</h3>
+                <a href="/categories" class="btn btn-sm btn-outline-secondary">Back to Genre</a>
+            </div>
 
-<div>
-    <a href="/categories">Back to Genre</a>
+            <form method="POST">
+                <div class="mb-4">
+                    <label for="name" class="form-label fw-semibold small">Name</label>
+                    <input type="text" name="name" id="name" class="form-control" placeholder="Genre Name" required/>
+                </div>
+                <div class="d-grid">
+                    <button class="btn btn-success py-2" type="submit" name="btnCreate" id="btnCreate">
+                        <i class="bi bi-plus-lg me-1"></i>Add Genre
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 {{ end }}

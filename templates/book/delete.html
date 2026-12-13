@@ -1,22 +1,24 @@
-{{ define "title" }}Delete book{{ end }}
+{{ define "title" }}Delete Book{{ end }}
 
 {{ define "content" }}
-{{ if .Data }}
-<form action="/book/delete/{{ .Data.ID }}" method="POST">
-    <div class="row mt-3 mb-3">
-        <h4>Delete "{{ .Data.Name }}" ?</h4>
-    </div>
-    <div class="row">
-        <div class="offset-2 col-6">
-            <button class="btn btn-danger" type="submit">Delete</button>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="modern-card p-4 p-md-5 text-center animate-in">
+            {{ if .Data }}
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger mb-3" style="width: 60px; height: 60px;">
+                <i class="bi bi-trash3 fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Delete "{{ .Data.Name }}"?</h4>
+            <p class="text-muted small mb-4">This action will permanently remove the book and its stored PDF file.</p>
+            <form action="/book/delete/{{ .Data.ID }}" method="POST" class="d-flex justify-content-center gap-2">
+                <a href="/books" class="btn btn-outline-secondary px-4">Cancel</a>
+                <button class="btn btn-danger px-4" type="submit">Delete</button>
+            </form>
+            {{ else }}
+            <h4 class="fw-bold mb-3">Invalid book</h4>
+            <a href="/books" class="btn btn-outline-secondary">Back to Books</a>
+            {{ end }}
         </div>
     </div>
-</form>
-{{ else }}
-<h3>Invalid book</h3>
-{{ end }}
-<br>
-<div>
-    <a href="/books">Back to Books</a>
 </div>
 {{ end }}
