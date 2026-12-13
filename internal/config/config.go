@@ -37,16 +37,16 @@ func Load() Config {
 	return Config{
 		Host:           getEnv("HOST", "0.0.0.0"),
 		Port:           getEnv("PORT", "3000"),
-		SecretKey:      getEnv("SECRETKEY", "THISISMYSECRET"),
+		SecretKey:      getEnv("SECRETKEY", "change-this-secret-key"),
 		DatabaseURL:    getEnv("DATABASE_URL", ""),
 		MinIOEndpoint:  getEnv("MINIO_ENDPOINT", "localhost:9000"),
-		MinIOAccessKey: getEnv("MINIO_ACCESS_KEY", "minioadmin"),
-		MinIOSecretKey: getEnv("MINIO_SECRET_KEY", "minioadmin"),
+		MinIOAccessKey: getEnv("MINIO_ROOT_USER", ""),
+		MinIOSecretKey: getEnv("MINIO_ROOT_PASSWORD", ""),
 		MinIOBucket:    getEnv("MINIO_BUCKET", "nicklibrary"),
 		MinIOUseSSL:    useSSL,
 		MinIOEnabled:   minioEnabled,
-		AdminUsername:  getEnv("ADMIN_USERNAME", "admin"),
-		AdminPassword:  getEnv("ADMIN_PASSWORD", "Admin123"),
+		AdminUsername:  getEnv("ADMIN_USERNAME", ""),
+		AdminPassword:  getEnv("ADMIN_PASSWORD", ""),
 		AdminName:      getEnv("ADMIN_NAME", "Administrator"),
 	}
 }
