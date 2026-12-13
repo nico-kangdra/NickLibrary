@@ -37,7 +37,7 @@ jobs:
 
       - name: Update GitOps Repository
         run: |
-          git clone https://x-access-token:${{ secrets.GITOPS_TOKEN }}@github.com/nico-kangdra/gitops.git
+          git clone -b develop https://x-access-token:${{ secrets.GITOPS_TOKEN }}@github.com/nico-kangdra/gitops.git
           cd gitops/helm/nicklibrary
           sed -i "s/^version:.*/version: v${{ github.run_number }}/" values.yaml
           git config user.email "nicklibrary@nickeverest.site"
